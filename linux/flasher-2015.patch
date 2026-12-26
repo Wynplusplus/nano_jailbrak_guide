@@ -1,0 +1,29 @@
+diff --git a/cmd/wInd3x/app.go b/cmd/wInd3x/app.go
+index 45be836..c7f625b 100644
+--- a/cmd/wInd3x/app.go
++++ b/cmd/wInd3x/app.go
+@@ -226,6 +226,10 @@ func (a *desktopApp) waitSwitch(ctx context.Context, ik devices.InterfaceKind) e
+ 				}
+ 
+ 				usb, err = a.ctx.OpenDeviceWithVIDPID(gousb.ID(desc.VID), gousb.ID(pid))
++				if usb != nil && err == nil {
++					// remember the variant so its own recovery image is sent next
++					a.Desc = &desc
++				}
+ 			}
+ 		}
+ 
+diff --git a/pkg/devices/devices.go b/pkg/devices/devices.go
+index 2ef392c..ce56c00 100644
+--- a/pkg/devices/devices.go
++++ b/pkg/devices/devices.go
+@@ -153,7 +153,8 @@ var Descriptions = []Description{
+ 	{
+ 		VID: 0x05ac,
+ 		PIDs: map[InterfaceKind]int16{
+-			WTF: 0x124a,
++			WTF:  0x124a,
++			Disk: 0x1267,
+ 		},
+ 		UpdaterFamilyID: 37,
+ 		Kind:            Nano7Late,

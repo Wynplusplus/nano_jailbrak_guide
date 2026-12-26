@@ -1,0 +1,12 @@
+# downloaded or built locally: Apple/NanoApps firmware, flasher, your game files and videos
+/linux/firmware/
+/linux/src/
+/linux/cache/
+/linux/logs/
+/linux/backup/
+/linux/wInd3x
+/linux/wInd3x.sha256
+/to-ipod/
+/apps/.work/
+/iso-boot/out/
+__pycache__/

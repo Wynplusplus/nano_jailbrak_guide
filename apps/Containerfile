@@ -1,0 +1,2 @@
+FROM registry.fedoraproject.org/fedora:44
+RUN dnf -y --setopt=install_weak_deps=False --setopt=retries=20 --setopt=max_parallel_downloads=4 install arm-none-eabi-gcc-cs arm-none-eabi-newlib arm-none-eabi-binutils-cs make git gcc cargo rust python3 python3-pyelftools python3-pillow python3-numpy python3-fonttools google-noto-sans-vf-fonts && dnf clean all
